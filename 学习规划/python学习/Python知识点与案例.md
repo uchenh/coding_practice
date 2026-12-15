@@ -1,15 +1,17 @@
 # Python 知识点与案例
 
-> 按当前规划（第 1～4 周）整理。每节：**先看要点 → 再看案例 → 自己改着跑**。  
+> 覆盖规划第 1～6 周（基础 → 函数/模块 → 文件/JSON → 面向对象）。进阶方向第 7 周起另选专题。  
+> 每节：**先看要点 → 再看案例 → 自己改着跑**。  
 > 运行：激活 `.venv` 后，把案例复制成 `.py`，用 `python 文件名.py`。
 
 ---
 
 ## 0. 怎么学这份文档
 
-1. 一节一节过，不要一次读完。
+1. 一节一节过；第 1～10 节先吃透，再往后。
 2. 每个案例至少改 2 处再运行（换数字、换条件、加一行输出）。
 3. 学完对应小节，在 `code-练习/` 对应子目录新建自己的练习文件。
+4. 卡住超过 20 分钟：把报错全文贴出来（或对照文末「常见报错」）。
 
 ---
 
@@ -130,8 +132,10 @@ print(f"等级：{level}")
 
 - `for i in range(n):` → `0` 到 `n-1`
 - `for i in range(1, 11):` → `1` 到 `10`
+- `range(start, stop, step)`：如 `range(0, 10, 2)` → 0,2,4,6,8
 - `while 条件:` 适合「不知道要循环几次」
 - `break` 跳出循环；`continue` 跳过本轮剩余语句
+- 需要下标时：`for i, x in enumerate(lst, start=1):`
 
 ### 案例 A：九九乘法表（片段）
 
@@ -294,18 +298,20 @@ print(list(set([1, 1, 2, 2, 3])))  # 列表去重
 
 ---
 
-## 11. 函数 def（衔接第 3 周）
+## 11. 函数 def（第 3 周）
 
 ### 要点
 
-- `def 名(参数):` → `return` 结果
-- 默认参数：`def f(x, y=0):`
-- 函数要「一件事」，名字用动词短语，如 `calc_total`
+- `def 名(参数):` → `return` 结果；没写 `return` 则返回 `None`
+- 默认参数：`def f(x, y=0):`；**默认参数不要用可变对象**（别写 `def f(a=[])`）
+- 可变参数：`*args` 收多余位置参数（元组），`**kwargs` 收多余关键字参数（字典）
+- 作用域：函数内赋值的是局部变量；只读外面的全局变量可以，改全局要用 `global`（少用）
+- 函数要「一件事」，名字用动词短语，如 `calc_total`、`hint`
 
-### 案例
+### 案例 A：基本函数
 
 ```python
-def clamp(n, low, high):
+def clamp(n, low=0, high=100):
     """把 n 限制在 [low, high] 之间"""
     if n < low:
         return low
@@ -314,18 +320,68 @@ def clamp(n, low, high):
     return n
 
 print(clamp(15, 0, 10))  # 10
+print(clamp(-3))         # 0（用了默认 low/high）
 ```
 
-**练一练**：把猜数字里的「判断大小」抽成函数 `hint(guess, secret)`。
+### 案例 B：\*args / \*\*kwargs
+
+```python
+def average(*nums):
+    return sum(nums) / len(nums) if nums else 0
+
+print(average(1, 2, 3, 4))  # 2.5
+
+def show_user(name, **extra):
+    print("姓名:", name)
+    for k, v in extra.items():
+        print(f"  {k} = {v}")
+
+show_user("小明", age=18, city="上海")
+```
+
+**练一练**：把猜数字里的「判断大小」抽成 `hint(guess, secret)`，返回 `"小了"` / `"大了"` / `"对了"`。
 
 ---
 
-## 12. 异常 try / except（衔接第 4 周）
+## 12. 模块与常用标准库（第 3 周）
 
 ### 要点
 
-- 用户乱输入时程序别直接崩
-- `try` 里放可能出错的代码；`except` 捕获；`finally` 可选（总会执行）
+- `import random` → `random.randint(1, 100)`
+- `from datetime import datetime` → 只用其中一部分
+- 自己的 `.py` 也可以当模块：`import 文件名`（同目录或已在路径里）
+- 常用库：`random`、`math`、`datetime`、`os`、`json`（json 下节详写）
+
+### 案例
+
+```python
+import random
+import math
+from datetime import datetime
+
+print(random.randint(1, 100))
+print(math.sqrt(16), math.pi)
+print(datetime.now().strftime("%Y-%m-%d %H:%M"))
+```
+
+```python
+import os
+
+print(os.getcwd())                    # 当前工作目录
+print(os.path.exists("data.json"))    # 文件在不在
+```
+
+**练一练**：猜数字改用 `random.randint(1, 100)`，并在猜对时打印用了多少次、当前时间。
+
+---
+
+## 13. 异常处理（第 4 周）
+
+### 要点
+
+- `try`：可能出错的代码；`except 错误类型`：怎么处理；`finally`：总会执行（可选）
+- 先捕获具体错误（如 `ValueError`），少用裸 `except:`
+- 用户输入、文件、网络都是高频出错点
 
 ### 案例
 
@@ -343,18 +399,149 @@ while True:
 
 ---
 
-## 13. 综合小项目建议（按顺序做）
+## 14. 文件读写与 JSON（第 4 周）
+
+### 要点
+
+- 推荐：`with open(路径, mode, encoding="utf-8") as f:`（用完自动关）
+- 模式：`"r"` 读、`"w"` 写（覆盖）、`"a"` 追加
+- 文本：`f.read()` / `f.readlines()` / `f.write(文本)`
+- JSON：适合存字典/列表；`json.dump` 写入，`json.load` 读出
+- 读文件前用 `os.path.exists` 判断，避免文件不存在直接崩
+
+### 案例 A：读写文本
+
+```python
+with open("note.txt", "w", encoding="utf-8") as f:
+    f.write("第一行\n第二行\n")
+
+with open("note.txt", "r", encoding="utf-8") as f:
+    print(f.read())
+```
+
+### 案例 B：通讯录持久化（核心）
+
+```python
+import json
+import os
+
+PATH = "contacts.json"
+
+def load_contacts():
+    if not os.path.exists(PATH):
+        return {}
+    with open(PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def save_contacts(data):
+    with open(PATH, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+contacts = load_contacts()
+contacts["小明"] = "13800000001"
+save_contacts(contacts)
+print(load_contacts())
+```
+
+**练一练**：给内存版通讯录接上 `load` / `save`，启动加载、退出前保存；放到 `code-练习/数据结构/contacts.py`。
+
+---
+
+## 15. 面向对象 class（第 5～6 周）
+
+### 要点
+
+- **类**是模板，**对象**是按模板造出来的实例
+- `__init__`：创建时初始化；`self` 表示「当前这个对象」
+- 方法 = 属于对象的函数；属性 = 对象身上的数据
+- 继承：`class Child(Parent):`，子类可复用/改写父类行为
+- 适合：数据 + 行为绑在一起（购物车、通讯录、游戏角色）
+
+### 案例 A：最小例子
+
+```python
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        return f"我是 {self.name}，{self.age} 岁"
+
+p = Person("小明", 18)
+print(p.greet())
+```
+
+### 案例 B：简单继承
+
+```python
+class Student(Person):
+    def __init__(self, name, age, school):
+        super().__init__(name, age)
+        self.school = school
+
+    def greet(self):
+        return f"我是 {self.name}，就读于 {self.school}"
+
+s = Student("小红", 17, "一中")
+print(s.greet())
+```
+
+### 案例 C：对照仓库购物车思路
+
+```python
+class Product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+
+    def subtotal(self):
+        return self.price * self.quantity
+
+class Cart:
+    def __init__(self):
+        self.items = []
+
+    def add(self, product):
+        self.items.append(product)
+
+    def total(self):
+        return sum(p.subtotal() for p in self.items)
+
+cart = Cart()
+cart.add(Product("牛奶", 3.5, 2))
+print(cart.total())  # 7.0
+```
+
+**练一练**：阅读并小改 `code-练习/综合项目/cart.py`；或把通讯录改成 `ContactBook` 类。
+
+---
+
+## 16. 调试小技巧
+
+1. 多 `print` 中间结果：变量名、类型、`len`、关键几步的值。
+2. 报错最后一行是类型，上面 Traceback 会标文件和行号——先看那一行。
+3. 一次只改一处再运行，容易定位。
+4. 输入相关：先写死变量跑通，再换成 `input()`。
+
+---
+
+## 17. 综合小项目建议（按顺序做）
 
 | 顺序 | 项目 | 用到的知识 | 建议路径 |
 |------|------|------------|----------|
 | 1 | 猜数字 | 循环、分支、random | `code-练习/基础语法/guess_number.py` |
-| 2 | 通讯录（内存） | 字典、函数 | `code-练习/数据结构/contacts.py` |
-| 3 | 通讯录存文件 | 文件、JSON、异常 | 第 4 周再做 |
-| 4 | 完善购物车 | 类与对象 | `code-练习/综合项目/cart.py` |
+| 2 | 通讯录（内存） | 字典、菜单循环 | `code-练习/数据结构/contacts.py` |
+| 3 | 猜数字拆函数 | 函数、模块 | 同上文件重构 |
+| 4 | 通讯录存 JSON | 文件、JSON、异常 | 扩展 `contacts.py` |
+| 5 | 完善购物车 | 类与对象 | `code-练习/综合项目/cart.py` |
+
+第 7 周起再从规划书四选一深入（数据分析 / 办公自动化 / 爬虫 / Web），本文不展开。
 
 ---
 
-## 14. 常见报错速查
+## 18. 常见报错速查
 
 | 报错 | 常见原因 |
 |------|----------|
@@ -365,6 +552,9 @@ while True:
 | `KeyError` | 字典键不存在，改用 `.get()` |
 | `IndexError` | 列表下标越界 |
 | `ValueError` | `int("abc")` 这类转换失败 |
+| `FileNotFoundError` | 路径错或文件不存在 |
+| `JSONDecodeError` | JSON 文件空了或格式坏了 |
+| `AttributeError` | 对象上没有这个属性/方法，检查类与拼写 |
 
 ---
 
@@ -372,7 +562,7 @@ while True:
 
 | 文档 | 用途 |
 |------|------|
-| 本文 `python学习/Python知识点与案例.md` | 学什么、怎么写（主教材） |
+| 本文 `python学习/Python知识点与案例.md` | 学什么、怎么写（主教材，第 1～6 周） |
 | `Python学习规划书.md` | 几周学完、验收标准 |
 | `学习进度.md` | 学到哪了（Agent 更新） |
 | `code-练习/笔记/Python学习路线.md` | 更长线的路线与资源 |
