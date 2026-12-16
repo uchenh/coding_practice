@@ -1,32 +1,32 @@
 """
-Problem 3: Even numbers, sum, and count
+题目 3: 偶数, 求和, 计数
 
-Read a positive integer n.
+读入一个正整数 n.
 
-Requirements:
-1. Print every even number from 1 to n (inclusive), one per line
-2. Then print the sum of those even numbers
-3. Then print how many even numbers there are
-4. If n < 1, print "Invalid n"
-5. If n is not an integer, print "Invalid n"
+要求:
+1. 打印 1 到 n (含 n) 之间的所有偶数, 每个数占一行
+2. 再打印这些偶数的和
+3. 再打印一共有多少个偶数
+4. 若 n < 1, 打印 "n 无效"
+5. 若 n 不是整数, 打印 "n 无效"
 
-Example 1:
+示例 1:
 n: 7
 2
 4
 6
-Sum: 12
-Count: 3
+和: 12
+个数: 3
 
-Example 2:
+示例 2:
 n: 1
-Sum: 0
-Count: 0
+和: 0
+个数: 0
 
-Hints:
+提示:
 - range(1, n + 1)
-- Use % 2 == 0 to test even
-- Keep a running total and a counter inside the loop
+- 用 % 2 == 0 判断偶数
+- 循环里同时累加总和, 并计数
 """
 
-# Write your code below
+# 在下面写你的代码

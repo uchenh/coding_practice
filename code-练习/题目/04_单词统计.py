@@ -1,32 +1,31 @@
 """
-Problem 4: Word count and longest word
+题目 4: 单词个数和最长单词
 
-Read a sentence. Words are separated by spaces. Extra spaces may appear
-at both ends, or between words.
+读入一句话. 单词之间用空格分开. 两端或单词之间可能有多余空格.
 
-Requirements:
-1. Strip extra spaces at both ends
-2. Split into words
-3. Print how many words there are
-4. Print the longest word (if there is a tie, print the first one)
-5. If there are no words, print:
-   Words: 0
-   Longest: (none)
+要求:
+1. 去掉两端多余空格
+2. 按空格切开成单词列表
+3. 打印单词个数
+4. 打印最长单词 (若并列最长, 打印先出现的那个)
+5. 若没有单词, 打印:
+   单词数: 0
+   最长单词: (无)
 
-Example 1:
-Sentence:   I love Python
-Words: 3
-Longest: Python
+示例 1:
+请输入一句话:   I love Python
+单词数: 3
+最长单词: Python
 
-Example 2:
-Sentence:
-Words: 0
-Longest: (none)
+示例 2:
+请输入一句话:
+单词数: 0
+最长单词: (无)
 
-Hints:
-- s.strip().split() already drops extra spaces
-- Loop through the list and keep the current longest word
-- Compare with len(word)
+提示:
+- s.strip().split() 已经能去掉多余空格
+- 遍历列表, 记住当前最长单词
+- 用 len(word) 比较长度
 """
 
-# Write your code below
+# 在下面写你的代码

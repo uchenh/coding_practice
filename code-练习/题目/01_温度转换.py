@@ -1,37 +1,37 @@
 """
-Problem 1: Temperature conversion (slightly harder)
+题目 1: 温度转换 (稍难)
 
-Convert temperature in both directions.
+支持双向换算.
 
-Formula:
+公式:
 F = C * 9 / 5 + 32
 C = (F - 32) * 5 / 9
 
-Requirements:
-1. Ask which conversion: 1 = C to F, 2 = F to C
-2. Read a temperature that may be a decimal, convert with float()
-3. Print the result with 2 decimal places
-4. If the choice is not 1 or 2, print "Invalid choice"
-5. If the input is not a number, print "Invalid number" and do not crash
-   (hint: try / except ValueError)
+要求:
+1. 先选择换算方向: 1 = 摄氏转华氏, 2 = 华氏转摄氏
+2. 用 input() 读入温度 (可以是小数), 再用 float() 转成数字
+3. 结果保留 2 位小数后打印
+4. 选项不是 1 或 2 时, 打印 "选项无效"
+5. 温度不是数字时, 打印 "数字无效", 程序不要直接报错退出
+   (提示: try / except ValueError)
 
-Example 1:
-Choice (1: C to F, 2: F to C): 1
-Temperature: 36.5
-Fahrenheit: 97.70
+示例 1:
+选择 (1: 摄氏转华氏, 2: 华氏转摄氏): 1
+温度: 36.5
+华氏温度: 97.70
 
-Example 2:
-Choice (1: C to F, 2: F to C): 2
-Temperature: 97.7
-Celsius: 36.50
+示例 2:
+选择 (1: 摄氏转华氏, 2: 华氏转摄氏): 2
+温度: 97.7
+摄氏温度: 36.50
 
-Example 3:
-Choice (1: C to F, 2: F to C): 9
-Invalid choice
+示例 3:
+选择 (1: 摄氏转华氏, 2: 华氏转摄氏): 9
+选项无效
 
-Hints:
-- input() always returns a string
-- Use f"{value:.2f}" to keep 2 decimal places
+提示:
+- input() 得到的是字符串
+- 可用 f"{value:.2f}" 保留 2 位小数
 """
 
-# Write your code below
+# 在下面写你的代码

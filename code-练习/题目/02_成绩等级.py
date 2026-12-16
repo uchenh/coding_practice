@@ -1,38 +1,38 @@
 """
-Problem 2: Grade from three scores
+题目 2: 三科成绩等级
 
-Read three scores: Chinese, Math, English. Each is an integer.
+读入语文, 数学, 英语三科分数, 每科都是整数.
 
-Requirements:
-1. If any score is not an integer, print "Invalid score" and stop
-2. If any score is outside 0-100, print "Invalid score" and stop
-3. Compute the average
-4. Print average with 1 decimal place
-5. Give a grade from the average:
-   - 90 and above: A
+要求:
+1. 任一分数不是整数时, 打印 "分数无效" 并结束
+2. 任一分数不在 0-100 时, 打印 "分数无效" 并结束
+3. 计算平均分
+4. 平均分保留 1 位小数后打印
+5. 按平均分给出等级:
+   - 90 及以上: A
    - 80-89.9: B
    - 60-79.9: C
-   - below 60: D
-6. Also print "Pass" if average >= 60, otherwise "Fail"
+   - 60 以下: D
+6. 平均分 >= 60 打印 "及格", 否则打印 "不及格"
 
-Example 1:
-Chinese: 86
-Math: 90
-English: 78
-Average: 84.7
-Grade: B
-Result: Pass
+示例 1:
+语文: 86
+数学: 90
+英语: 78
+平均分: 84.7
+等级: B
+结果: 及格
 
-Example 2:
-Chinese: 90
-Math: 120
-English: 80
-Invalid score
+示例 2:
+语文: 90
+数学: 120
+英语: 80
+分数无效
 
-Hints:
-- Convert with int(); wrap input in try/except if you want it safer
-- Average = (a + b + c) / 3
-- Check range first, then compute
+提示:
+- 用 int() 转换; 想更稳可以套 try/except
+- 平均分 = (a + b + c) / 3
+- 先检查范围, 再计算
 """
 
-# Write your code below
+# 在下面写你的代码
