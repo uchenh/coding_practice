@@ -1,23 +1,32 @@
 """
-题目 3：打印 1 到 n 的偶数
+Problem 3: Even numbers, sum, and count
 
-读入一个正整数 n，打印 1 到 n（含 n）之间的所有偶数，每个数占一行。
+Read a positive integer n.
 
-要求：
-1. 用 int() 读入 n
-2. 用 for 或 while 循环
-3. 用 % 判断是不是偶数（偶数 % 2 == 0）
+Requirements:
+1. Print every even number from 1 to n (inclusive), one per line
+2. Then print the sum of those even numbers
+3. Then print how many even numbers there are
+4. If n < 1, print "Invalid n"
+5. If n is not an integer, print "Invalid n"
 
-示例：
-请输入 n：7
+Example 1:
+n: 7
 2
 4
 6
+Sum: 12
+Count: 3
 
-提示：
-- range(1, n + 1) 可以从 1 走到 n
-- 只在是偶数时 print
+Example 2:
+n: 1
+Sum: 0
+Count: 0
+
+Hints:
+- range(1, n + 1)
+- Use % 2 == 0 to test even
+- Keep a running total and a counter inside the loop
 """
 
-# 在下面写你的代码
-
+# Write your code below

@@ -1,22 +1,32 @@
 """
-题目 4：统计单词个数
+Problem 4: Word count and longest word
 
-读入一句话，统计里面有多少个单词。单词之间用空格分开。
-句子两端可能有多余空格。
+Read a sentence. Words are separated by spaces. Extra spaces may appear
+at both ends, or between words.
 
-要求：
-1. 用 strip() 去掉两端空格
-2. 用 split() 按空格切开
-3. 用 len() 统计个数并打印
+Requirements:
+1. Strip extra spaces at both ends
+2. Split into words
+3. Print how many words there are
+4. Print the longest word (if there is a tie, print the first one)
+5. If there are no words, print:
+   Words: 0
+   Longest: (none)
 
-示例：
-请输入一句话：  I love Python
-单词数：3
+Example 1:
+Sentence:   I love Python
+Words: 3
+Longest: Python
 
-提示：
-- "  a  b  ".strip().split() 会得到 ['a', 'b']
-- 空句子（只有空格）时，单词数应为 0
+Example 2:
+Sentence:
+Words: 0
+Longest: (none)
+
+Hints:
+- s.strip().split() already drops extra spaces
+- Loop through the list and keep the current longest word
+- Compare with len(word)
 """
 
-# 在下面写你的代码
-
+# Write your code below

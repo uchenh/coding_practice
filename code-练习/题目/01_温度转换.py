@@ -1,22 +1,37 @@
 """
-题目 1：温度转换（入门）
+Problem 1: Temperature conversion (slightly harder)
 
-把摄氏温度转成华氏温度。
-公式：华氏 = 摄氏 × 9 / 5 + 32
+Convert temperature in both directions.
 
-要求：
-1. 用 input() 读入一个温度（可以是小数）
-2. 用 float() 转成数字后再计算
-3. 用 print() 打印结果，至少保留 1 位小数
+Formula:
+F = C * 9 / 5 + 32
+C = (F - 32) * 5 / 9
 
-示例：
-请输入摄氏温度：36.5
-华氏温度：97.7
+Requirements:
+1. Ask which conversion: 1 = C to F, 2 = F to C
+2. Read a temperature that may be a decimal, convert with float()
+3. Print the result with 2 decimal places
+4. If the choice is not 1 or 2, print "Invalid choice"
+5. If the input is not a number, print "Invalid number" and do not crash
+   (hint: try / except ValueError)
 
-提示：
-- input() 得到的是字符串，不能直接做乘法
-- 可以用 f"{结果:.1f}" 保留 1 位小数
+Example 1:
+Choice (1: C to F, 2: F to C): 1
+Temperature: 36.5
+Fahrenheit: 97.70
+
+Example 2:
+Choice (1: C to F, 2: F to C): 2
+Temperature: 97.7
+Celsius: 36.50
+
+Example 3:
+Choice (1: C to F, 2: F to C): 9
+Invalid choice
+
+Hints:
+- input() always returns a string
+- Use f"{value:.2f}" to keep 2 decimal places
 """
 
-# 在下面写你的代码
-
+# Write your code below

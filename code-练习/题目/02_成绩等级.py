@@ -1,30 +1,38 @@
 """
-题目 2：成绩等级
+Problem 2: Grade from three scores
 
-根据分数给出等级：
-- 90 及以上：A
-- 80～89：B
-- 60～79：C
-- 60 以下：D
+Read three scores: Chinese, Math, English. Each is an integer.
 
-要求：
-1. 用 input() 读入分数
-2. 用 int() 转成整数
-3. 用 if / elif / else 判断并打印等级
-4. 分数不在 0～100 时，打印「分数无效」
+Requirements:
+1. If any score is not an integer, print "Invalid score" and stop
+2. If any score is outside 0-100, print "Invalid score" and stop
+3. Compute the average
+4. Print average with 1 decimal place
+5. Give a grade from the average:
+   - 90 and above: A
+   - 80-89.9: B
+   - 60-79.9: C
+   - below 60: D
+6. Also print "Pass" if average >= 60, otherwise "Fail"
 
-示例 1：
-请输入分数：86
-等级：B
+Example 1:
+Chinese: 86
+Math: 90
+English: 78
+Average: 84.7
+Grade: B
+Result: Pass
 
-示例 2：
-请输入分数：120
-分数无效
+Example 2:
+Chinese: 90
+Math: 120
+English: 80
+Invalid score
 
-提示：
-- 先判断是否在 0～100，再判断等级
-- 比较从高分往低分写，逻辑更清楚
+Hints:
+- Convert with int(); wrap input in try/except if you want it safer
+- Average = (a + b + c) / 3
+- Check range first, then compute
 """
 
-# 在下面写你的代码
-
+# Write your code below

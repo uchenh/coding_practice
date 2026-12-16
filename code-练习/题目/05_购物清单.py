@@ -1,37 +1,46 @@
 """
-题目 5：购物清单
+Problem 5: Shopping list with quantity
 
-做一个最简单的购物清单，只在内存里操作列表，不用文件。
+Build a shopping list in memory. Each item has a name and a quantity.
 
-菜单（循环显示，直到选择退出）：
-1. 添加商品
-2. 查看清单
-3. 删除商品（按名称删第一个匹配的）
-4. 退出
+Menu (loop until quit):
+1. Add item (if the name already exists, add to its quantity)
+2. Show list (index, name, quantity)
+3. Delete item by name
+4. Change quantity of an existing item
+5. Quit
 
-要求：
-1. 用列表保存商品名称
-2. 用 while True 做菜单循环
-3. 查看时用 for 打印，带序号（从 1 开始）
-4. 删除时如果找不到，打印「没有这个商品」
-5. 选了菜单以外的数字，打印「请重新选择」
+Requirements:
+1. Store items in a list of tuples, for example [("milk", 2), ("bread", 1)]
+2. Use while True for the menu
+3. Name is not case-sensitive when searching (Milk == milk)
+4. Quantity must be a positive integer; otherwise print "Invalid quantity"
+5. If delete/change target is missing, print "Item not found"
+6. Unknown menu choice: print "Please choose again"
+7. On quit, also print total quantity of all items
 
-示例（节选）：
-请选择：1
-商品名称：牛奶
-已添加：牛奶
+Example (excerpt):
+Choice: 1
+Name: milk
+Quantity: 2
+Added: milk x2
 
-请选择：2
-1. 牛奶
+Choice: 1
+Name: Milk
+Quantity: 1
+Updated: milk x3
 
-请选择：4
-再见
+Choice: 2
+1. milk x3
+Total: 3
 
-提示：
-- list.append(名字) 添加
-- list.remove(名字) 按名称删除
-- if 名字 in 清单: 先判断再删
-- enumerate(清单, start=1) 可以同时拿到序号和名称
+Choice: 5
+Bye
+
+Hints:
+- tuple can be (name, qty); to "change" a tuple, replace it in the list
+- name.lower() for case-insensitive compare
+- Loop the list to find a name; you may need the index
 """
 
-# 在下面写你的代码
+# Write your code below
