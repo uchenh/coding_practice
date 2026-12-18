@@ -19,6 +19,11 @@
 5. 选 3: 打印 "再见" 并结束循环
 6. 其他选项: 打印 "请重新选择"
 
+提示:
+- items.append(name)
+- for i, name in enumerate(items, start=1):
+- 用 if / elif / else 判断菜单
+
 示例 (节选):
 请选择: 1
 商品名称: 牛奶
@@ -29,11 +34,29 @@
 
 请选择: 3
 再见
-
-提示:
-- items.append(name)
-- for i, name in enumerate(items, start=1):
-- 用 if / elif / else 判断菜单
 """
 
 # 在下面写你的代码
+from os import name
+from random import choice
+
+items = []
+while True:
+   print("1. 添加商品 2. 查看清单 3. 退出")
+   choice = input("请选择: ")
+   if choice == "1":
+      name = input("商品名称: ")
+      items.append(name)
+      print(f"已添加: {name}")
+   elif choice == "2":
+      if not items:
+         print("清单为空")
+      else:
+         for i, name in enumerate(items, start=1):
+            print(f"{i}. {name}")
+   elif choice == "3":
+      print("再见")
+      break
+
+   else:
+      print("请重新选择")

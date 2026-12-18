@@ -15,6 +15,11 @@
    - 60 以下: D
 6. 平均分 >= 60 打印 "及格", 否则打印 "不及格"
 
+提示:
+- 用 int() 转换; 想更稳可以套 try/except
+- 平均分 = (a + b + c) / 3
+- 先检查范围, 再计算
+
 示例 1:
 语文: 86
 数学: 90
@@ -28,11 +33,33 @@
 数学: 120
 英语: 80
 分数无效
-
-提示:
-- 用 int() 转换; 想更稳可以套 try/except
-- 平均分 = (a + b + c) / 3
-- 先检查范围, 再计算
 """
 
 # 在下面写你的代码
+from math import e
+
+
+try:
+   chinese = int(input("语文:"))
+   math = int(input("数学:"))
+   english = int(input("英语:"))
+except ValueError:
+   print("分数无效")
+else:
+   if chinese < 0 or chinese > 100 or math < 0 or math > 100 or english < 0 or english > 100:
+      print("分数无效")
+   else:
+      avg = (chinese + math + english) / 3
+      print(f"平均分:{avg:.1f}")
+      if avg >=90:
+         print("等级:A")
+      elif avg >= 80:
+         print("等级:B")
+      elif avg >= 60:
+         print("等级:C")
+      else:
+         print("等级:D")
+      if avg >= 60:
+         print("及格")
+      else:
+         print("不及格")
