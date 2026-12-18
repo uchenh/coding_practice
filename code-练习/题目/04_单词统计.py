@@ -16,16 +16,6 @@
 - s.strip().split() 已经能去掉多余空格
 - 遍历列表, 记住当前最长单词
 - 用 len(word) 比较长度
-
-示例 1:
-请输入一句话:   I love Python
-单词数: 3
-最长单词: Python
-
-示例 2:
-请输入一句话:
-单词数: 0
-最长单词: (无)
 """
 
 # 在下面写你的代码
@@ -40,3 +30,13 @@ else:
       if len(i) > len(longest_word):
          longest_word = i
    print(f"最长单词: {longest_word}")
+
+# 示例 1:
+# 请输入一句话:   I love Python
+# 单词数: 3
+# 最长单词: Python
+#
+# 示例 2:
+# 请输入一句话:
+# 单词数: 0
+# 最长单词: (无)
