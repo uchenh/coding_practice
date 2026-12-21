@@ -14,17 +14,13 @@
    - 60-79.9: C
    - 60 以下: D
 6. 平均分 >= 60 打印 "及格", 否则打印 "不及格"
-
 提示:
 - 用 int() 转换; 想更稳可以套 try/except
 - 平均分 = (a + b + c) / 3
 - 先检查范围, 再计算
 """
-
 # 在下面写你的代码
 from math import e
-
-
 try:
    chinese = int(input("语文:"))
    math = int(input("数学:"))

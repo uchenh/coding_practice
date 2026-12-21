@@ -2,12 +2,10 @@
 题目 5: 简易购物清单
 
 只在内存里操作. 用列表保存商品名称.
-
 菜单 (循环显示, 直到退出):
 1. 添加商品
 2. 查看清单
 3. 退出
-
 要求:
 1. 用空列表开始: items = []
 2. 用 while True 做菜单循环
@@ -18,13 +16,11 @@
    2. 面包
 5. 选 3: 打印 "再见" 并结束循环
 6. 其他选项: 打印 "请重新选择"
-
 提示:
 - items.append(name)
 - for i, name in enumerate(items, start=1):
 - 用 if / elif / else 判断菜单
 """
-
 # 在下面写你的代码
 from os import name
 from random import choice
