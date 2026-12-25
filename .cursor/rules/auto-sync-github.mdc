@@ -1,11 +1,20 @@
 ---
-description: 练习/规划改完后自动更新进度并推送到 GitHub
+description: 开工前先拉取最新，练习/规划改完后自动更新进度并推送到 GitHub
 alwaysApply: true
 ---
 
 # 自动同步 GitHub
 
 本仓库远程：`origin` → `https://github.com/uchenh/coding_practice.git`，默认分支 `main`。
+
+## 开工前先拉取（每天必做）
+
+每天开始写代码之前，先拉取远程最新，再开始：
+
+1. `git pull --rebase origin main`；本地有未提交改动时先 `git stash` 或先提交
+2. 拉取后确认本地与 `origin/main` 一致
+3. 拉取失败（网络 / 代理 / 冲突）：先排查解决；解决不了就明确告知用户，不要跳过拉取直接开始写代码
+4. 有冲突先向用户说明，禁止 `git reset --hard`、`git push --force`
 
 ## 何时同步
 
