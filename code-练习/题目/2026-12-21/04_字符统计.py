@@ -15,7 +15,16 @@
 - 数字: ch.isdigit()
 """
 
-# 在下面写你的代码
+s = input("请输入: ")
+i = 0
+j = 0
+for ch in s:
+    if ch.isalpha():
+        i += 1
+    elif ch.isdigit():
+        j += 1
+print(f"字母: {i}")
+print(f"数字: {j}")
 
 # 示例 1:
 # 请输入: Ab12! c

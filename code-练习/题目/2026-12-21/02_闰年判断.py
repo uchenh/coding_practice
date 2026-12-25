@@ -20,7 +20,21 @@
 """
 
 # 在下面写你的代码
-
+try:
+    year = int(input("年份: "))
+except ValueError:
+    print("年份无效")
+    exit()
+else:
+    if year <= 0:
+        print("年份无效")
+    else:
+        if year % 400 == 0:
+            print("闰年")
+        elif year % 4 == 0 and year % 100 != 0:
+            print("闰年")
+        else:
+            print("平年")
 # 示例 1:
 # 年份: 2024
 # 闰年

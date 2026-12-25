@@ -1,13 +1,10 @@
 """
 题目 5: 简易待办清单
-
 只在内存里操作. 用列表保存待办事项.
-
 菜单 (循环显示, 直到退出):
 1. 添加事项
 2. 查看清单
 3. 退出
-
 要求:
 1. 用空列表开始: todos = []
 2. 用 while True 做菜单循环
@@ -18,14 +15,32 @@
    2. 跑步
 5. 选 3: 打印 "再见" 并结束循环
 6. 其他选项: 打印 "请重新选择"
-
 提示:
 - todos.append(text)
 - for i, text in enumerate(todos, start=1):
 - 用 if / elif / else 判断菜单
 """
-
-# 在下面写你的代码
+todos = []
+while True:
+    print("1. 添加事项")
+    print("2. 查看清单")
+    print("3. 退出")
+    choice = int(input("请选择: "))
+    if choice == 1:
+        text = input("事项: ")
+        todos.append(text)
+        print(f"已添加: {text}")
+    elif choice == 2:
+        if len(todos) == 0:
+            print("清单为空")
+        else:
+            for i, text in enumerate(todos, start=1):
+                print(f"{i}. {text}")
+    elif choice == 3:
+        print("再见")
+        break
+    else:
+        print("请重新选择")
 
 # 示例 (节选):
 # 请选择: 1

@@ -15,8 +15,23 @@
 - 用 % 2 == 1 判断奇数
 - 循环里同时累加总和, 并计数
 """
-
-# 在下面写你的代码
+try:
+    n = int(input("n: "))
+except ValueError:
+    print("n 无效")
+else:
+    if n < 1:
+        print("n 无效")
+    else:
+        total = 0
+        count = 0
+        for i in range(1, n + 1):
+            if i % 2 == 1:
+                print(i)
+                total += i
+                count += 1
+        print(f"和: {total}")
+        print(f"个数: {count}")
 
 # 示例 1:
 # n: 7
